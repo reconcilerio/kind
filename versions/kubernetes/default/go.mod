@@ -1,5 +1,5 @@
 module reconciler.io/kind/versions/kubernetes/default
 
-go 1.26.2
+go 1.27.0
 
-require k8s.io/kubectl v0.37.4
+require k8s.io/kubectl v0.38.0
