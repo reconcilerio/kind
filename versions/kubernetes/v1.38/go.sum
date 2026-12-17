@@ -1,2 +1,2 @@
-k8s.io/kubectl v0.38.0-rc.1 h1:5ePpUDx7OiIiekHCOlvA7UJVKFmn2PXe6abw/ITjXCE=
-k8s.io/kubectl v0.38.0-rc.1/go.mod h1:Mn7eeEPy6XMpaVDrDVReTsettMxBdODVRY6hnc3RLsM=
+k8s.io/kubectl v0.38.0 h1:Fa+zNV6d35zRlogzAvXwW2lZo1ObU9MKZ6BMLbwnVn0=
+k8s.io/kubectl v0.38.0/go.mod h1:CRwZ5Txel2TUGN7SsSGm6DyPMwdvf/0uL4S+n7lHjVM=
