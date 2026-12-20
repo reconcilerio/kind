@@ -13,6 +13,7 @@ jobs:
     outputs:
       kind-version: ${{ steps.kind.outputs.version }}
       kubernetes: ${{ steps.kubernetes.outputs.version }}
+      kubernetes-1.39: ${{ steps.kubernetes.outputs['1.39'] }}
       kubernetes-1.38: ${{ steps.kubernetes.outputs['1.38'] }}
       kubernetes-1.37: ${{ steps.kubernetes.outputs['1.37'] }}
       kubernetes-1.36: ${{ steps.kubernetes.outputs['1.36'] }}
@@ -45,7 +46,7 @@ jobs:
           set -euo pipefail
 
           echo "version=$(go list -modfile versions/kubernetes/default/go.mod -m -f '{{.Version}}' k8s.io/kubectl | sed s/^v0\./v1\./)" | tee -a "${GITHUB_OUTPUT}"
-          for minor in {23..38}; do
+          for minor in {23..39}; do
             echo "1.${minor}=$(go list -modfile versions/kubernetes/v1.${minor}/go.mod -m -f '{{.Version}}' k8s.io/kubectl | sed s/^v0\./v1\./)" | tee -a "${GITHUB_OUTPUT}"
           done
         env:
@@ -76,6 +77,11 @@ jobs:
         include:
           - kubernetes-version: ${{ needs.preflight.outputs['kubernetes'] }}
             tag: ${{ needs.preflight.outputs['kubernetes'] }}-${{ needs.preflight.outputs.kind-version }}
+          - kubernetes-version: ${{ needs.preflight.outputs['kubernetes-1.39'] }}
+            tag: ${{ needs.preflight.outputs['kubernetes-1.39'] }}-${{ needs.preflight.outputs.kind-version }}
+            additional-tags: |
+              ${{ needs.preflight.outputs['kubernetes-1.39'] }}
+              v1.39
           - kubernetes-version: ${{ needs.preflight.outputs['kubernetes-1.38'] }}
             tag: ${{ needs.preflight.outputs['kubernetes-1.38'] }}-${{ needs.preflight.outputs.kind-version }}
             additional-tags: |
